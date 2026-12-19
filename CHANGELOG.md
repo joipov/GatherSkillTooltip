@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.4
+
+The banner X and Y settings rows no longer break the Blizzard settings list.
+
+### Fixed
+
+- Pixel offset rows create the settings callback handles Blizzard expects, so opening settings no longer errors.
+
 ## 2.4.3
 
 Settings and the reminder position can be copied as a string and pasted on another character or computer. Learned herbs, ores, and skinning stay on the character.

@@ -200,6 +200,9 @@ function ns.InitOptions()
 		if initializer and initializer.InitFrame then
 			local origInit = initializer.InitFrame
 			function initializer:InitFrame(frame)
+				if not frame.cbrHandles and Settings.CreateCallbackHandleContainer then
+					frame.cbrHandles = Settings.CreateCallbackHandleContainer()
+				end
 				origInit(self, frame)
 				local box = frame.pixelBox
 				if not box then
@@ -238,6 +241,11 @@ function ns.InitOptions()
 				end
 				if not box:HasFocus() then
 					box:SetText(tostring(ns.db[key]))
+				end
+			end
+			function initializer:Resetter(frame)
+				if frame.cbrHandles then
+					frame.cbrHandles:Unregister()
 				end
 			end
 			layout:AddInitializer(initializer)
