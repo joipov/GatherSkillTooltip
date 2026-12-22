@@ -357,4 +357,3 @@ function ns.LoadDB(saved)
 end
 
 ns.DB_VERSION = DB_VERSION
-ns.MINIMAP_POS = MINIMAP_POS

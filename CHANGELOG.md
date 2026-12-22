@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.5
+
+Maintenance release. Nothing changes in play.
+
+### Removed
+
+- Two internal values that nothing read.
+
 ## 2.4.4
 
 The banner X and Y settings rows no longer break the Blizzard settings list.

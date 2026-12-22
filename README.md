@@ -39,6 +39,7 @@ Target client: World of Warcraft **Forever**, release client (`_forever_`, `## I
 | `/gst forget <name>` | Remove a wrongly learned herb or ore name and its observations |
 | `/gst debug` | Toggle debug output (unmatched tooltip names, learning traces) |
 | `/gst stats` | Print the GameTooltip fallback counters (diagnostic) |
+| `/gst help` | List these commands |
 
 ## Files
 
@@ -60,6 +61,7 @@ Loaded in TOC order; modules communicate only through the shared `ns` table.
 | `Warnings.lua` | Tracking warning and trainer reminder banners |
 | `MinimapButton.lua` | LibDBIcon launcher or built-in button |
 | `Events.lua` | Event frame, dispatch table, tooltip post-calls |
+| `Profile.lua` | Settings export and import as a string |
 | `Options.lua` | Settings panel and slash commands |
 
 ## Development

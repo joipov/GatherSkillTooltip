@@ -43,6 +43,7 @@ globals = {
 	"GatherSkillTooltip_OnAddonCompartmentLeave",
 	"SLASH_GATHERSKILLTOOLTIP1",
 	"SLASH_GATHERSKILLTOOLTIP2",
+	"StaticPopupDialogs",
 	SlashCmdList = { fields = { "GATHERSKILLTOOLTIP" } },
 }
 
@@ -102,4 +103,11 @@ read_globals = {
 
 	-- Global strings
 	"UNIT_SKINNABLE_LEATHER",
+
+	"SettingsPanel",
+	"OKAY",
+	"CANCEL",
+	"ChatFontNormal",
+	"ReloadUI",
+	"StaticPopup_Show",
 }

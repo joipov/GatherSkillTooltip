@@ -68,7 +68,18 @@
     "MinimalSliderWithSteppersMixin",
     "GameFontHighlightSmall",
     "TooltipDataProcessor",
-    "UNIT_SKINNABLE_LEATHER"
+    "UNIT_SKINNABLE_LEATHER",
+    "C_Item",
+    "GetLootSlotLink",
+    "GetLootSourceInfo",
+    "UnitNameFromGUID",
+    "SettingsPanel",
+    "OKAY",
+    "CANCEL",
+    "ChatFontNormal",
+    "ReloadUI",
+    "StaticPopup_Show",
+    "StaticPopupDialogs"
   ],
   "diagnostics.severity": {
     "undefined-global": "Error",

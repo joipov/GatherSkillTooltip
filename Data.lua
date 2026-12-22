@@ -1,7 +1,6 @@
 local _, ns = ...
 
--- TITLE is the LibDBIcon object key. DISPLAY is the name players see.
-ns.TITLE = "GatherSkillTooltip"
+-- The name players see.
 ns.DISPLAY = "Gather Skill Tooltip"
 
 ns.HERB_SKILL_LINE = 182
