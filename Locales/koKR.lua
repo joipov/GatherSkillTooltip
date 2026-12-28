@@ -58,7 +58,6 @@ ns.RegisterLocale({
 	DEBUG_OFF = "꺼짐",
 	SPELL_OFF = "%s이(가) 꺼져 있습니다",
 	CLICK_SETTINGS = "클릭하면 설정.",
-	DRAG_MOVE = "드래그해서 이동.",
 	FIND_HERBS = "약초 찾기",
 	FIND_MINERALS = "광물 찾기",
 	EXAMPLE_HERB = "평온초",

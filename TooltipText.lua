@@ -215,36 +215,7 @@ function ns.TooltipOwnerIsWorld(tooltip)
 		return true
 	end
 	local owner = tooltip:GetOwner()
-	if not owner or owner == UIParent or owner == WorldFrame then
-		return true
-	end
-	-- A forbidden owner (a nameplate aura button, for example) cannot be
-	-- inspected from addon code; treat it as a UI window, never as world.
-	if type(owner.IsForbidden) == "function" and owner:IsForbidden() then
-		return false
-	end
-	-- Yellow dots are owned by the minimap or one of its children. Their
-	-- names are secret, so they are never world tooltips.
-	if ns.TooltipOwnerIsMinimap(tooltip) then
-		return false
-	end
-	return false
-end
-
--- True when the tooltip is anchored to the minimap or one of its children.
--- Those tooltips are left as the game drew them.
-function ns.TooltipOwnerIsMinimap(tooltip)
-	if not tooltip or type(tooltip.GetOwner) ~= "function" or not Minimap then
-		return false
-	end
-	local owner = tooltip:GetOwner()
-	if not owner then
-		return false
-	end
-	if type(owner.IsForbidden) == "function" and owner:IsForbidden() then
-		return false
-	end
-	return ns.FrameIsUnder(owner, Minimap) or ns.FrameIsUnder(Minimap, owner)
+	return not owner or owner == UIParent or owner == WorldFrame
 end
 
 -- True when a cleaned tooltip line is a unit token, such as a group member's

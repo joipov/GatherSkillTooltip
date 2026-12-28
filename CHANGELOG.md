@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.4.7
+
+Profile strings are read as data, and herbs and ores without a typed tooltip are colored.
+
+### Fixed
+
+- Importing a profile string only reads data now. Before, a pasted string ran as Lua code.
+- X and Y boxes in settings always change their own setting. Blizzard reuses settings rows between addons, so a box could write to another row's setting.
+- World objects whose tooltip has no type were always skipped as if they were on the minimap.
+
+### Removed
+
+- Leftover cleanup of the old minimap list options, and a text nothing used.
+
 ## 2.4.6
 
 Maintenance release. Nothing changes in play.

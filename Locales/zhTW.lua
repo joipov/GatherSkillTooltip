@@ -58,7 +58,6 @@ ns.RegisterLocale({
 	DEBUG_OFF = "關",
 	SPELL_OFF = "%s已關閉",
 	CLICK_SETTINGS = "點擊打開設定。",
-	DRAG_MOVE = "拖曳可移動。",
 	FIND_HERBS = "尋找草藥",
 	FIND_MINERALS = "尋找礦物",
 	EXAMPLE_HERB = "寧神花",

@@ -315,11 +315,6 @@ function ns.ResetSettings(db)
 		db[key] = value
 	end
 	db.bannerUnlocked = false
-	db.showList = nil
-	db.listRows = nil
-	db.listX = nil
-	db.listY = nil
-	db.listUnlocked = nil
 	if type(db.minimapIcon) == "table" then
 		db.minimapIcon.minimapPos = MINIMAP_POS
 		db.minimapIcon.hide = not db.showMinimapButton
@@ -337,13 +332,6 @@ function ns.LoadDB(saved)
 	-- The unlock checkbox is session-only, same as LootRollMover's anchor.
 	-- A reload locks the banner; bannerX and bannerY are what persist.
 	db.bannerUnlocked = false
-	-- Dropped with the minimap list. Cleared on every load so a hand-edited
-	-- save cannot bring the old options back.
-	db.showList = nil
-	db.listRows = nil
-	db.listX = nil
-	db.listY = nil
-	db.listUnlocked = nil
 	for _, key in ipairs({ "gather", "skinIds", "minimapIcon", "customNodes" }) do
 		if type(db[key]) ~= "table" then
 			db[key] = {}

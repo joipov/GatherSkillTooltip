@@ -717,12 +717,6 @@ test("LoadDB drops the old minimap list options", function()
 	eq(db.listUnlocked, nil)
 	eq(db.showList, nil)
 	eq(db.version, ns.DB_VERSION)
-	db.showList = false
-	db.listX = 40
-	ns.ResetSettings(db)
-	eq(db.showList, nil, "reset does not bring the list back")
-	eq(db.listX, nil)
-	eq(db.showMinimapButton, true, "the settings button stays")
 end)
 
 test("TooltipShowsNode matches locale aliases to the same key", function()
@@ -760,6 +754,13 @@ end)
 test("TooltipOwnerIsWorld tells world and minimap from UI frames", function()
 	local tip = fakeTip("Peacebloom")
 	eq(ns.TooltipOwnerIsWorld(tip), true, "an unowned tooltip is world")
+	local uiParent = _G.UIParent
+	_G.UIParent = {}
+	tip.GetOwner = function()
+		return _G.UIParent
+	end
+	eq(ns.TooltipOwnerIsWorld(tip), true, "world objects are owned by UIParent")
+	_G.UIParent = uiParent
 	tip.GetOwner = function()
 		return {}
 	end
@@ -1040,6 +1041,38 @@ end)
 test("profile import rejects another addon", function()
 	ns.db = ns.LoadDB(nil)
 	eq(ns.ImportProfile("!JPV:GearStats!{bannerX=40}"), nil, "other")
+end)
+
+test("profile import reads data and never runs code", function()
+	ns.db = ns.LoadDB(nil)
+	local head = "!JPV:GatherSkillTooltip!"
+	for _, payload in ipairs({
+		"{[\"x\"]=(function() return 1 end)()}",
+		"{[\"x\"]=(\"y\"):rep(9)}",
+		"{[\"x\"]=1}, 2",
+		"{[\"x\"]=1",
+		"{[\"x\"]=\"open}",
+		"{[\"x\"]=nan}",
+		"",
+	}) do
+		eq(ns.ImportProfile(head .. payload), nil, payload)
+	end
+
+	local text = "quote \" slash \\ line\nreturn\r zero\0" .. "1 {[]=,}"
+	local before, seen = ns.LoadDB, nil
+	ns.LoadDB = function(data)
+		seen = data
+		return data
+	end
+	ns.db = { text = text, small = -0.00001, [3] = { on = true, off = false, empty = {} } }
+	local ok = ns.ImportProfile(ns.ExportProfile())
+	ns.LoadDB = before
+	eq(ok, true, "import")
+	eq(seen.text, text, "text")
+	eq(seen.small, -0.00001, "small")
+	eq(seen[3].on, true, "on")
+	eq(seen[3].off, false, "off")
+	eq(next(seen[3].empty), nil, "empty")
 end)
 
 test("profile import keeps learned gather data", function()

@@ -202,8 +202,7 @@ do
 
 	local function FallbackApply(tooltip, data)
 		stats.checked = stats.checked + 1
-		-- An untyped minimap tooltip is left as the game drew it.
-		if ns.TooltipOwnerIsMinimap(tooltip) or not NodeTooltipContext(tooltip) or ns.TooltipHasUnit(tooltip) then
+		if not NodeTooltipContext(tooltip) or ns.TooltipHasUnit(tooltip) then
 			stats.skipped = stats.skipped + 1
 			return
 		end

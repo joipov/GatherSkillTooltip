@@ -58,7 +58,6 @@ ns.RegisterLocale({
 	DEBUG_OFF = "aus",
 	SPELL_OFF = "%s ist aus",
 	CLICK_SETTINGS = "Klicken für Einstellungen.",
-	DRAG_MOVE = "Ziehen zum Verschieben.",
 	FIND_HERBS = "Kräuter finden",
 	FIND_MINERALS = "Mineralien finden",
 	EXAMPLE_HERB = "Friedensblume",

@@ -62,7 +62,6 @@ ns.L = {
 	DEBUG_OFF = "off",
 	SPELL_OFF = "%s is off",
 	CLICK_SETTINGS = "Click for settings.",
-	DRAG_MOVE = "Drag to move.",
 	FIND_HERBS = "Find Herbs",
 	FIND_MINERALS = "Find Minerals",
 	EXAMPLE_HERB = "Peacebloom",
