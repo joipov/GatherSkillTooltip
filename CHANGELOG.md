@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.6
+
+Maintenance release. Nothing changes in play.
+
+### Changed
+
+- The release build uses the current GitHub checkout action.
+
 ## 2.4.5
 
 Maintenance release. Nothing changes in play.
