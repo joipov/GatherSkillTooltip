@@ -70,7 +70,7 @@ The repository lives outside the game folder; the AddOns entry is a
 directory junction to it:
 
 ```
-mklink /J "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\GatherSkillTooltip" "D:\Repos\Joipov\GatherSkillTooltip"
+mklink /J "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\GatherSkillTooltip" "E:\Development\Joipov\GatherSkillTooltip"
 ```
 
 Static checks (no game client needed):
